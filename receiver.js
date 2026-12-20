@@ -87,6 +87,7 @@ pm.setMessageInterceptor(MessageType.QUEUE_UPDATE, (req) => {
 // Touch controls.
 $('prev').addEventListener('click', () => skip('prev'));
 $('next').addEventListener('click', () => skip('next'));
+$('close').addEventListener('click', () => send({ type: 'close' })); // bridge pauses Sonos and closes us
 $('playpause').addEventListener('click', () => {
   if (pm.getPlayerState() === cast.framework.messages.PlayerState.PLAYING) pm.pause(); else pm.play();
   setTimeout(tick, 50);
