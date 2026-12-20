@@ -78,9 +78,6 @@ pm.setMessageInterceptor(MessageType.QUEUE_UPDATE, (req) => {
   if (req.jump) { skip(req.jump > 0 ? 'next' : 'prev'); return null; }
   return req;
 });
-for (const [type, dir] of [['QUEUE_NEXT', 'next'], ['QUEUE_PREV', 'prev']]) {
-  if (MessageType[type]) pm.setMessageInterceptor(MessageType[type], () => { skip(dir); return null; });
-}
 
 // Touch controls.
 $('prev').addEventListener('click', () => skip('prev'));
