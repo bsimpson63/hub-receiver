@@ -16,7 +16,12 @@ const pm = context.getPlayerManager();
 const { MessageType, Command } = cast.framework.messages;
 const $ = (id) => document.getElementById(id);
 
-pm.setMediaElement($('audio')); // our own element: no default player UI
+// Our own element, so there's no default player UI. It's muted: the Hub's browser won't
+// start unmuted audio without a tap, and it's silence anyway.
+const audio = $('audio');
+audio.muted = true;
+audio.addEventListener('volumechange', () => { if (!audio.muted) audio.muted = true; });
+pm.setMediaElement(audio);
 
 const art = new Map(); // track key -> data URL (a few recent ones)
 let cur = null;        // { key, title, artist, album, duration }

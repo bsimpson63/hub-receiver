@@ -34,3 +34,6 @@ button:active { background: rgba(255, 255, 255, 0.15); }
 button svg { display: block; width: 9vh; height: 9vh; fill: currentColor; }
 #playpause svg { width: 12vh; height: 12vh; }
 body.paused #icon-pause, body:not(.paused) #icon-play { display: none; }
+
+/* The SDK adds its own smart-display controls (progress bar + buttons) on top; we draw ours. */
+touch-controls { display: none !important; }
