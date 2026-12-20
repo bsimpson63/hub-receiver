@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sonos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body class="idle">
+  <div id="backdrop"></div>
+  <main>
+    <div id="art-wrap"><img id="art" alt=""></div>
+    <section id="info">
+      <h1 id="title"></h1>
+      <p id="artist"></p>
+      <p id="album"></p>
+      <div id="progress">
+        <div id="bar"><div id="fill"></div></div>
+        <div id="times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+      </div>
+      <div id="controls">
+        <button id="prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>
+        </button>
+        <button id="playpause" aria-label="Play or pause">
+          <svg id="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <svg id="icon-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>
+        </button>
+        <button id="next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+  <audio id="audio"></audio>
+  <script src="receiver.js"></script>
+</body>
+</html>
